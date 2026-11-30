@@ -1,15 +1,18 @@
+<script setup>
+const items = [
+  { label: 'Home', to: '/' },
+  { label: 'Cats', to: '/cats' },
+  { label: 'Kittens', to: '/kittens' },
+  { label: 'Nuustik', to: '/kittens/nuustik' },
+  { label: 'Any cat name', to: '/kittens/anycatnamehere' }
+]
+</script>
+
 <template>
-  <div>
-    <nav>
-      <ul>
-        <li><NuxtLink to="/">home</NuxtLink></li>
-        <li><NuxtLink to="/cats">cats</NuxtLink></li>
-        <li><NuxtLink to="/kittens">kittens</NuxtLink></li>
-        <li><NuxtLink to="/kittens/nuustik">Nuustik</NuxtLink></li>
-        <li><NuxtLink to="/kittens/anycatnamehere">any cat name</NuxtLink></li>
-      </ul>
-    </nav>
+  <UApp>
+    <UNavigationMenu :items="items" />
+
     <NuxtRouteAnnouncer />
     <NuxtPage />
-  </div>
+  </UApp>
 </template>
