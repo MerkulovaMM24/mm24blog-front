@@ -1,14 +1,36 @@
+<script setup>
+const route = useRoute()
+</script>
+
 <template>
   <div>
-    <nav>
-      <ul>
-        <li><NuxtLink to="/">home</NuxtLink></li>
-        <li><NuxtLink to="/cats">cats</NuxtLink></li>
-        <li><NuxtLink to="/kittens">kittens</NuxtLink></li>
-        <li><NuxtLink to="/kittens/nuustik">Nuustik</NuxtLink></li>
-        <li><NuxtLink to="/kittens/anycatnamehere">any cat name</NuxtLink></li>
-      </ul>
-    </nav>
+    <ElMenu
+      mode="horizontal"
+      :default-active="route.path"
+      :ellipsis="false"
+      router
+    >
+      <ElMenuItem index="/">
+        Home
+      </ElMenuItem>
+
+      <ElMenuItem index="/cats">
+        Cats
+      </ElMenuItem>
+
+      <ElMenuItem index="/kittens">
+        Kittens
+      </ElMenuItem>
+
+      <ElMenuItem index="/kittens/nuustik">
+        Nuustik
+      </ElMenuItem>
+
+      <ElMenuItem index="/kittens/anycatnamehere">
+        Any cat name
+      </ElMenuItem>
+    </ElMenu>
+
     <NuxtRouteAnnouncer />
     <NuxtPage />
   </div>
